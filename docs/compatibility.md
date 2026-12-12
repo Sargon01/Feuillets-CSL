@@ -1,5 +1,11 @@
 # Feuillets / Feuillets CSL compatibility
 
+## Reference pair for Feuillets 4.1.0
+
+Feuillets **4.1.0** includes the host fix for recoverable bibliography diagnostics, and Feuillets CSL **0.1.5** registers through citation API v2. These checks are based on the tagged source and ancestry of the host fix. The historical matrix below records its own executed scenarios. It does not report a new complete validation run for 4.1.0 and 0.1.5, or testing on mobile devices. [Feuillets citation guide](https://github.com/Sargon01/Feuillets/blob/main/docs/BIBTEX-CITATIONS-AND-PANDOC.md)
+
+## Historical compatibility matrix
+
 The citation provider API remains **v2**. All four combinations below register
 successfully, but registration does not prove that the host accepts a provider's
 recoverable diagnostics.

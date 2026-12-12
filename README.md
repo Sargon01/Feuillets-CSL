@@ -5,10 +5,10 @@ Feuillets CSL is the optional citation engine companion for [Feuillets](https://
 ## Requirements
 
 - Obsidian **1.13.0 or later**.
-- Feuillets **3.4.0 or later**, installed and enabled.
+- Feuillets installed and enabled. This guide uses Feuillets **4.1.0** with Feuillets CSL **0.1.5**.
 - Feuillets CSL enabled alongside Feuillets.
 
-API v2 discovery is available in Feuillets **3.4.0 or later**, but API discovery alone does not guarantee compatibility with every diagnostic. Full isolation of cited incompatible, duplicate or cyclic references requires a Feuillets release containing the recoverable-diagnostics fix (`6ed59b6`). The published **3.5.2** release does not contain that fix. Update Feuillets first, then the companion; no bibliography replacement is required. See the [tested compatibility matrix](docs/compatibility.md). Check the [Feuillets releases](https://github.com/Sargon01/Feuillets/releases) and [Feuillets CSL releases](https://github.com/Sargon01/Feuillets-CSL/releases) for available downloads.
+Feuillets 4.1.0 includes the API v2 host handling for recoverable bibliography diagnostics. The [compatibility matrix](docs/compatibility.md) explains older host behavior. See the [Feuillets citation workflow](https://github.com/Sargon01/Feuillets/blob/main/docs/BIBTEX-CITATIONS-AND-PANDOC.md) for setup and fallback behavior.
 
 Feuillets CSL is optional: Feuillets remains usable without it. Install and enable both plugins to use native CSL rendering.
 
@@ -63,11 +63,11 @@ Unknown and rejected keys affect only their whole cluster with a compatible host
 
 ### Community Plugins
 
-After the plugin is published in the Obsidian Community directory, open **Settings → Community plugins → Browse**, search for **Feuillets CSL**, then install and enable it. Feuillets must also be installed and enabled.
+Open **Settings → Community plugins → Browse**, search for **Feuillets CSL**, then install and enable it. Install and enable Feuillets in the same vault. [Obsidian listing](https://community.obsidian.md/plugins/feuillets-csl)
 
 ### Manual installation
 
-1. Install and enable Feuillets **3.4.0 or later**. For full bibliography error isolation, use a release containing the recoverable-diagnostics fix described in the [compatibility matrix](docs/compatibility.md).
+1. Install and enable Feuillets. Use [Feuillets 4.1.0](https://github.com/Sargon01/Feuillets/releases/tag/4.1.0) for the workflow described here.
 2. Download `main.js` and `manifest.json` from a [Feuillets CSL GitHub release](https://github.com/Sargon01/Feuillets-CSL/releases).
 3. Create the folder `.obsidian/plugins/feuillets-csl/` inside your Vault and place both files there.
 4. Reload Obsidian and enable **Feuillets CSL** in Community plugins.
@@ -85,7 +85,7 @@ After the plugin is published in the Obsidian Community directory, open **Settin
 If citations remain raw, check that:
 
 - Both plugins are enabled and Feuillets is **3.4.0 or later**.
-- For partial rendering around cited incompatible, duplicate or cyclic references, Feuillets also includes the recoverable-diagnostics fix. Published Feuillets 3.5.2 rejects those new errors and keeps the complete document raw. Update Feuillets before updating the companion.
+- For users on older Feuillets versions, check the [compatibility matrix](docs/compatibility.md) if a rejected entry causes the complete document to stay raw.
 - CSL citation rendering is selected for the relevant Feuillets surface or export.
 - The active project has a bibliography and CSL style configured in Feuillets, and both files exist and are valid.
 - Each citekey exists exactly once in the supplied bibliography, with matching spelling and case.
