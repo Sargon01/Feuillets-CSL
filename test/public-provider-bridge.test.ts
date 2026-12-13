@@ -309,7 +309,7 @@ describe("Public Provider Bridge", () => {
     plugin.onunload();
   });
 
-  it("fails closed on unbundled locale (e.g. de-DE) with CSL_LOCALE_UNAVAILABLE", async () => {
+  it("fails closed on unbundled locale (e.g. it-IT) with CSL_LOCALE_UNAVAILABLE", async () => {
     const state: MockRegistryState = {
       providers: new Map(),
       registerCallCount: 0,
@@ -330,7 +330,7 @@ describe("Public Provider Bridge", () => {
       style: { id: "author-date", version: "1.0", xml: authorDateStyle },
       bibliographies: [{ id: "b1", version: "1.0", format: "bibtex", content: sampleBibtex }],
       clusters: [{ id: "c1", items: [{ id: "smith2020" }] }],
-      locale: "de-DE",
+      locale: "it-IT",
       includeBibliography: false,
     };
 
@@ -340,7 +340,7 @@ describe("Public Provider Bridge", () => {
     const localeDiag = result.diagnostics.find((d) => d.code === "CSL_LOCALE_UNAVAILABLE");
     assert.ok(localeDiag !== undefined, "Must contain CSL_LOCALE_UNAVAILABLE diagnostic");
     assert.equal(localeDiag.severity, "error");
-    assert.ok(localeDiag.message.includes("de-DE"));
+    assert.ok(localeDiag.message.includes("it-IT"));
 
     assert.equal(result.citations.length, 0);
 
