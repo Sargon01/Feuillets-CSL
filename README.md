@@ -1,11 +1,13 @@
 # Feuillets CSL
 
+[Français](README.fr.md)
+
 Feuillets CSL is the optional citation engine companion for [Feuillets](https://github.com/Sargon01/Feuillets) in Obsidian. It adds native Citation Style Language (CSL) processing while Feuillets remains responsible for the writing interface, Markdown/Pandoc parsing, project configuration, and bibliography and style resource resolution.
 
 ## Requirements
 
 - Obsidian **1.13.0 or later**.
-- Feuillets installed and enabled. This guide uses Feuillets **4.1.0** with Feuillets CSL **0.1.5**.
+- Feuillets installed and enabled. This guide uses Feuillets **4.1.0** with Feuillets CSL **0.2.0**.
 - Feuillets CSL enabled alongside Feuillets.
 
 Feuillets 4.1.0 includes the API v2 host handling for recoverable bibliography diagnostics. The [compatibility matrix](docs/compatibility.md) explains older host behavior. See the [Feuillets citation workflow](https://github.com/Sargon01/Feuillets/blob/main/docs/BIBTEX-CITATIONS-AND-PANDOC.md) for setup and fallback behavior.
@@ -45,9 +47,9 @@ Citekeys must match bibliography entries exactly. An unknown, incompatible, ambi
 
 ## Locales
 
-The supported runtime locales are **`en-US`** and **`fr-FR`**. Both full locale files are bundled locally from the [official CSL locale project](https://github.com/citation-style-language/locales). If Feuillets supplies no locale, the engine defaults to `en-US`.
+The supported bibliography locales are **`fr-FR`**, **`en-US`**, **`es-ES`**, **`de-DE`**, **`pt-BR`**, and **`tr-TR`**. The complete official XML files from the [CSL locale project](https://github.com/citation-style-language/locales) are bundled locally and require no runtime download. Availability in Feuillets depends on the host’s locale selection support. If Feuillets supplies no locale, the engine defaults to `en-US`.
 
-An unsupported requested runtime locale fails closed rather than silently switching language. Runtime locales supply language terms and date conventions; this does not restrict CSL styles to English or French styles.
+An unsupported requested runtime locale fails closed rather than silently switching language. Runtime locales supply language terms and date conventions; this does not restrict CSL styles to those languages.
 
 ## Local and private
 
@@ -89,7 +91,7 @@ If citations remain raw, check that:
 - CSL citation rendering is selected for the relevant Feuillets surface or export.
 - The active project has a bibliography and CSL style configured in Feuillets, and both files exist and are valid.
 - Each citekey exists exactly once in the supplied bibliography, with matching spelling and case.
-- The requested runtime locale is `en-US` or `fr-FR`.
+- The requested runtime locale is one of `fr-FR`, `en-US`, `es-ES`, `de-DE`, `pt-BR`, or `tr-TR`.
 
 Raw syntax is a safety fallback when resources, citekeys, or the provider are unavailable or incompatible. Feuillets CSL reconnects automatically when Feuillets becomes available or is reloaded.
 

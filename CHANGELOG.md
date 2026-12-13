@@ -1,5 +1,11 @@
 # Changelog — Feuillets CSL
 
+## 0.2.0 — 2026-12-13
+
+### Added
+
+- Added Spanish (`es-ES`), German (`de-DE`), Brazilian Portuguese (`pt-BR`) and Turkish (`tr-TR`) CSL locales alongside French (`fr-FR`) and English (`en-US`). The official complete XML files are bundled locally and require no runtime download.
+
 ## 0.1.5 — 2026-10-12
 
 ### Fixed
